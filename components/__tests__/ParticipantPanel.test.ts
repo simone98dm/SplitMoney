@@ -58,7 +58,7 @@ describe("ParticipantPanel", () => {
     await wrapper.find('button[aria-label="Salva nome"]').trigger("click");
 
     expect(participantsStore.participants).toEqual(["Alicia", "Bob"]);
-    expect(splitterStore.expenses[0].payer).toBe("Alicia");
+    expect(splitterStore.expenses[0]!.payer).toBe("Alicia");
     expect(splitterStore.balances).toEqual({ Alicia: 50, Bob: -50 });
   });
 

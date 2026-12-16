@@ -69,7 +69,7 @@ describe("ExpenseSplitter Store", () => {
       addExpense(store, "Alice", "10");
       addExpense(store, "Alice", "20");
 
-      expect(store.expenses[0].id).not.toBe(store.expenses[1].id);
+      expect(store.expenses[0]!.id).not.toBe(store.expenses[1]!.id);
     });
 
     it("should reject a missing amount", () => {
@@ -103,7 +103,7 @@ describe("ExpenseSplitter Store", () => {
       const { store } = setup();
       addExpense(store, "Alice", "50");
 
-      store.removeExpense(store.expenses[0].id);
+      store.removeExpense(store.expenses[0]!.id);
 
       expect(store.expenses).toHaveLength(0);
       expect(store.settlements).toHaveLength(0);
@@ -152,7 +152,7 @@ describe("ExpenseSplitter Store", () => {
       addExpense(store, "Alice", "100");
       addExpense(store, "Bob", "60");
 
-      store.removeExpense(store.expenses[1].id);
+      store.removeExpense(store.expenses[1]!.id);
 
       expect(store.settlements).toMatchObject([
         { from: "Bob", to: "Alice", amount: 50 },
@@ -212,7 +212,7 @@ describe("ExpenseSplitter Store", () => {
       expect(store.commitRename()).toEqual({ from: "Alice", to: "Alicia" });
 
       expect(participantStore.participants).toEqual(["Alicia", "Bob"]);
-      expect(store.expenses[0].payer).toBe("Alicia");
+      expect(store.expenses[0]!.payer).toBe("Alicia");
       expect(store.balances).toEqual({ Alicia: 50, Bob: -50 });
     });
 
@@ -224,7 +224,7 @@ describe("ExpenseSplitter Store", () => {
       expect(store.commitRename()).toBeNull();
 
       expect(participantStore.participants).toEqual(["Alice", "Bob"]);
-      expect(store.expenses[0].payer).toBe("Alice");
+      expect(store.expenses[0]!.payer).toBe("Alice");
     });
 
     it("does nothing when no rename is pending", () => {
@@ -250,8 +250,8 @@ describe("ExpenseSplitter Store", () => {
 
       rename(store, participantStore, "Alice", "Alicia");
 
-      expect(store.expenses[0].payer).toBe("Alicia");
-      expect(store.expenses[0].participants).toEqual(["Alicia", "Bob"]);
+      expect(store.expenses[0]!.payer).toBe("Alicia");
+      expect(store.expenses[0]!.participants).toEqual(["Alicia", "Bob"]);
     });
 
     it("should not create a phantom debtor after a rename", () => {
@@ -333,7 +333,7 @@ describe("ExpenseSplitter Store", () => {
       addExpense(store, "Alice", "100");
       await nextTick();
 
-      store.removeExpense(store.expenses[0].id);
+      store.removeExpense(store.expenses[0]!.id);
       await nextTick();
 
       expect(stored()).toEqual([]);
@@ -379,7 +379,7 @@ describe("ExpenseSplitter Store", () => {
       const { store } = setup();
 
       expect(store.expenses.map((e) => e.id)).toEqual(["ok"]);
-      expect(store.expenses[0].payer).toBe("Alice");
+      expect(store.expenses[0]!.payer).toBe("Alice");
       expect(Object.values(store.balances).every(Number.isFinite)).toBe(true);
       expect(store.settlementError).toBe("");
     });
